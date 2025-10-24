@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffe House - Menu</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <!--Navigation Bar-->
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button id="toggle-theme" aria-label="Toggle dark mode">☕️ Dark Mode</button>
+        </nav>
+    </header>
+        <!--Menu Section-->
+    <main>
+        <section class="menu">
+            <h2>Our Menu</h2>
+            <table>
+                <tr><th>Drink</th><th>Price</th></tr>
+                <tr><td>Espresso</td><td>$2.50</td></tr>
+                <tr><td>Latte</td><td>$3.50</td></tr>
+                <tr><td>Cappuccino</td><td>$3.00</td></tr>
+            </table>
+        </section>
+    </main>
+        <!--Footer-->
+    <footer>
+        <p>&copy; 2025 Coffee House. All Rigths Reserved.</p>
+    </footer>
+    <script>
+        const btn = document.getElementById('toggle-theme');
+        if (btn) {
+            btn.addEventListener('click', () => {
+                document.body.classList.toggle('dark');
+                localStorage.setItem('prefers-dark', document.body.classList.contains('dark') ? '1' : '0');
+            });
+        if (localStorage.getItem('prefers-dark') === '1') {
+            document.body.classList.add('dark')
+        }
+        }
+    </script>
+</body>
+</html>
